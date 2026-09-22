@@ -69,7 +69,8 @@ Relevant research:
 
 Write a concise, actionable diagnosis and fix suggestion. If a past episode is relevant, say so explicitly. Cite research links if you used them."""
 
-    answer = model.invoke(prompt).content
+    answer_obj = model.invoke(prompt).content
+    answer = answer_obj[0]['text'] if isinstance(answer_obj, list) and isinstance(answer_obj[0], dict) and 'text' in answer_obj[0] else str(answer_obj)
 
     memory.store_episode(
         session_id=state["session_id"],
