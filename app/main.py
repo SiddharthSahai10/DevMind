@@ -13,6 +13,6 @@ if __name__ == "__main__":
 
     print(f"\n--- Diagnosis [{session_id}] ---")
     print(f"Type: {result['error_type']} ({result['library']})")
-    print(f"Research used: {'research_findings' in result}")
+    print(f"Plan: {result['plan']}")
     print(f"Memory recalls: {len(result.get('memory_findings', []))}")
     print(f"\n{result['final_answer']}")

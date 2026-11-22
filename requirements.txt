@@ -6,3 +6,4 @@ python-dotenv
 pydantic
 requests
 pytest
+mcp>=2.3

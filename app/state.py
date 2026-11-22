@@ -6,7 +6,7 @@ class DevMindState(TypedDict):
     raw_error: str
     error_type: str
     library: str
-    needs_research: bool
+    plan: str
     memory_findings: list
     research_findings: str
     final_answer: str
