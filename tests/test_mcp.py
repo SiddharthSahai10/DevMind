@@ -3,6 +3,8 @@ import subprocess
 import sys
 import time
 
+import pytest
+
 from app.mcp_client import call_tool
 from mcp_servers.search_server import search_stackoverflow, check_package_version
 
@@ -22,6 +24,8 @@ def test_pypi_real_package_and_missing_package():
 
 
 def test_search_server_over_mcp_then_killed_degrades():
+    if socket.socket().connect_ex(("127.0.0.1", 8001)) == 0:
+        pytest.skip("a search server is already running on 8001; stop it to run this test")
     server = subprocess.Popen([sys.executable, "-m", "mcp_servers.search_server"],
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(40):

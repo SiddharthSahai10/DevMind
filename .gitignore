@@ -1,6 +1,22 @@
+# environments
 venv/
+.venv/
+
+# python / test caches
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# secrets: never commit, keep only the template
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# runtime state: checkpoints + episodic memory
 *.db
+*.db-journal
 memory_store/

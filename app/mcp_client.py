@@ -6,6 +6,7 @@ from mcp.client import Client
 SERVERS = {
     "search": os.getenv("SEARCH_MCP_URL", "http://127.0.0.1:8001/mcp"),
     "memory": os.getenv("MEMORY_MCP_URL", "http://127.0.0.1:8002/mcp"),
+    "sandbox": os.getenv("SANDBOX_MCP_URL", "http://127.0.0.1:8003/mcp"),
 }
 
 
